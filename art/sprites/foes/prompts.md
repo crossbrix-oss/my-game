@@ -1,0 +1,52 @@
+# Enemy sprites (Nano Banana `gemini-3-pro-image`)
+
+Style reference: art/sprites/doyun_warm/raw/idle_a.png (our own hero sheet).
+
+## fox
+
+```
+The attached image is ONLY a style reference (it shows the hero; do NOT draw the hero). Draw an enemy SPRITE SHEET for a 2D side-view battle game: one horizontal row of 2 frames in two equal-width cells with a wide empty gap, nothing touching the other frame: frame 1 IDLE pose, frame 2 ATTACK pose (lunging or striking toward the LEFT). The monster FACES LEFT in both frames, same size, same ground line. STYLE: true PIXEL ART matching the attached sprite sheet exactly (same pixel size, same rendering): crisp hard square pixels, no anti-aliasing, no blur; BOLD THICK dark-brown outline (2 pixels) around the silhouette and major shapes; WARM rich saturated palette with warm orange-gold rim light from one side, clear cel-style shading with 3 to 4 tones per material and a few dithered transitions. Japanese urban-folklore horror mood, creepy but charming, original design. Monster: KITSUNEBI fox-fire spirit: a lean fox whose body is made of flickering blue-white ghost flame (#3ff0e0 to white core), hollow glowing eyes, three flame tails curling behind it, floating slightly above the ground. About 60% of a human's height. Flat solid pure green (#00ff00) background, nothing else. No ground shadow, no text, no borders, no grid lines.
+```
+
+## kappa
+
+```
+The attached image is ONLY a style reference (it shows the hero; do NOT draw the hero). Draw an enemy SPRITE SHEET for a 2D side-view battle game: one horizontal row of 2 frames in two equal-width cells with a wide empty gap, nothing touching the other frame: frame 1 IDLE pose, frame 2 ATTACK pose (lunging or striking toward the LEFT). The monster FACES LEFT in both frames, same size, same ground line. STYLE: true PIXEL ART matching the attached sprite sheet exactly (same pixel size, same rendering): crisp hard square pixels, no anti-aliasing, no blur; BOLD THICK dark-brown outline (2 pixels) around the silhouette and major shapes; WARM rich saturated palette with warm orange-gold rim light from one side, clear cel-style shading with 3 to 4 tones per material and a few dithered transitions. Japanese urban-folklore horror mood, creepy but charming, original design. Monster: KAPPA river imp: hunched green-skinned amphibian humanoid, turtle shell on its back, a water-filled dish plate on top of its head ringed with stringy wet hair, yellow beak, webbed clawed hands, dripping water, wearing a torn rope belt. About 70% of a human's height. Flat solid pure green (#00ff00) background, nothing else. No ground shadow, no text, no borders, no grid lines.
+```
+
+## weasel
+
+```
+The attached image is ONLY a style reference (it shows the hero; do NOT draw the hero). Draw an enemy SPRITE SHEET for a 2D side-view battle game: one horizontal row of 2 frames in two equal-width cells with a wide empty gap, nothing touching the other frame: frame 1 IDLE pose, frame 2 ATTACK pose (lunging or striking toward the LEFT). The monster FACES LEFT in both frames, same size, same ground line. STYLE: true PIXEL ART matching the attached sprite sheet exactly (same pixel size, same rendering): crisp hard square pixels, no anti-aliasing, no blur; BOLD THICK dark-brown outline (2 pixels) around the silhouette and major shapes; WARM rich saturated palette with warm orange-gold rim light from one side, clear cel-style shading with 3 to 4 tones per material and a few dithered transitions. Japanese urban-folklore horror mood, creepy but charming, original design. Monster: KAMAITACHI sickle weasel: a sleek tan weasel standing on hind legs in a fighting crouch, its forearms end in long curved steel sickle blades, swirling wind streaks around it, sharp red eyes. About 55% of a human's height. Flat solid pure green (#00ff00) background, nothing else. No ground shadow, no text, no borders, no grid lines.
+```
+
+## oni
+
+```
+The attached image is ONLY a style reference (it shows the hero; do NOT draw the hero). Draw an enemy SPRITE SHEET for a 2D side-view battle game: one horizontal row of 2 frames in two equal-width cells with a wide empty gap, nothing touching the other frame: frame 1 IDLE pose, frame 2 ATTACK pose (lunging or striking toward the LEFT). The monster FACES LEFT in both frames, same size, same ground line. STYLE: true PIXEL ART matching the attached sprite sheet exactly (same pixel size, same rendering): crisp hard square pixels, no anti-aliasing, no blur; BOLD THICK dark-brown outline (2 pixels) around the silhouette and major shapes; WARM rich saturated palette with warm orange-gold rim light from one side, clear cel-style shading with 3 to 4 tones per material and a few dithered transitions. Japanese urban-folklore horror mood, creepy but charming, original design. Monster: wandering ONI brute (elite): towering red-skinned ogre with two ivory horns, wild black mane, tusks, glaring yellow eyes, wearing a tattered dark work jacket and a tiger-pattern loincloth, dragging a huge spiked iron club (kanabo) with chains wrapped on his wrist. About 130% of a human's height, very bulky. Flat solid pure green (#00ff00) background, nothing else. No ground shadow, no text, no borders, no grid lines.
+```
+
+## umbrella
+
+```
+The attached image is ONLY a style reference (it shows the hero; do NOT draw the hero). Draw an enemy SPRITE SHEET for a 2D side-view battle game: one horizontal row of 2 frames in two equal-width cells with a wide empty gap, nothing touching the other frame: frame 1 IDLE pose, frame 2 ATTACK pose (lunging or striking toward the LEFT). The monster FACES LEFT in both frames, same size, same ground line. STYLE: true PIXEL ART matching the attached sprite sheet exactly (same pixel size, same rendering): crisp hard square pixels, no anti-aliasing, no blur; BOLD THICK dark-brown outline (2 pixels) around the silhouette and major shapes; WARM rich saturated palette with warm orange-gold rim light from one side, clear cel-style shading with 3 to 4 tones per material and a few dithered transitions. Japanese urban-folklore horror mood, creepy but charming, original design. Monster: AMAGASA boss umbrella spirit: a huge old oiled-paper umbrella yokai, crimson and torn, with one giant bloodshot eye in the canopy and a long pink tongue, standing on a single hairy leg with a wooden sandal (geta), rain dripping off the canopy, broken ribs poking out. About 120% of a human's height. Flat solid pure green (#00ff00) background, nothing else. No ground shadow, no text, no borders, no grid lines.
+```
+
+## chochin
+
+```
+The attached image is ONLY a style reference (it shows the hero; do NOT draw the hero). Draw an enemy SPRITE SHEET for a 2D side-view battle game: one horizontal row of 2 frames in two equal-width cells with a wide empty gap, nothing touching the other frame: frame 1 IDLE pose, frame 2 ATTACK pose (lunging or striking toward the LEFT). The monster FACES LEFT in both frames, same size, same ground line. STYLE: true PIXEL ART matching the attached sprite sheet exactly (same pixel size, same rendering): crisp hard square pixels, no anti-aliasing, no blur; BOLD THICK dark-brown outline (2 pixels) around the silhouette and major shapes; WARM rich saturated palette with warm orange-gold rim light from one side, clear cel-style shading with 3 to 4 tones per material and a few dithered transitions. Japanese urban-folklore horror mood, creepy but charming, original design. Monster: CHOCHIN-OBAKE paper lantern ghost: a red and cream paper lantern split open into a grinning mouth with a long lolling tongue, one huge eye, warm candle glow from inside, hanging from a short broken pole, floating. About 50% of a human's height. Flat solid pure green (#00ff00) background, nothing else. No ground shadow, no text, no borders, no grid lines.
+```
+
+## ittan
+
+```
+The attached image is ONLY a style reference (it shows the hero; do NOT draw the hero). Draw an enemy SPRITE SHEET for a 2D side-view battle game: one horizontal row of 2 frames in two equal-width cells with a wide empty gap, nothing touching the other frame: frame 1 IDLE pose, frame 2 ATTACK pose (lunging or striking toward the LEFT). The monster FACES LEFT in both frames, same size, same ground line. STYLE: true PIXEL ART matching the attached sprite sheet exactly (same pixel size, same rendering): crisp hard square pixels, no anti-aliasing, no blur; BOLD THICK dark-brown outline (2 pixels) around the silhouette and major shapes; WARM rich saturated palette with warm orange-gold rim light from one side, clear cel-style shading with 3 to 4 tones per material and a few dithered transitions. Japanese urban-folklore horror mood, creepy but charming, original design. Monster: ITTAN-MOMEN: a long strip of white cotton cloth floating and rippling through the air like a ribbon, with two narrow glowing pink eyes near its top end, one end forming grasping hand-like folds. About as long as a human is tall. Flat solid pure green (#00ff00) background, nothing else. No ground shadow, no text, no borders, no grid lines.
+```
+
+## spider
+
+```
+The attached image is ONLY a style reference (it shows the hero; do NOT draw the hero). Draw an enemy SPRITE SHEET for a 2D side-view battle game: one horizontal row of 2 frames in two equal-width cells with a wide empty gap, nothing touching the other frame: frame 1 IDLE pose, frame 2 ATTACK pose (lunging or striking toward the LEFT). The monster FACES LEFT in both frames, same size, same ground line. STYLE: true PIXEL ART matching the attached sprite sheet exactly (same pixel size, same rendering): crisp hard square pixels, no anti-aliasing, no blur; BOLD THICK dark-brown outline (2 pixels) around the silhouette and major shapes; WARM rich saturated palette with warm orange-gold rim light from one side, clear cel-style shading with 3 to 4 tones per material and a few dithered transitions. Japanese urban-folklore horror mood, creepy but charming, original design. Monster: JOROGUMO spider-woman (elite): an elegant pale woman with long black hair in a dark purple kimono with gold spider-lily patterns, smiling eerily, whose lower body becomes a large dark purple spider abdomen with eight long jointed legs, silver threads hanging from her fingers. About 120% of a human's height. Not sexualized, fully clothed. Flat solid pure green (#00ff00) background, nothing else. No ground shadow, no text, no borders, no grid lines.
+```
+
