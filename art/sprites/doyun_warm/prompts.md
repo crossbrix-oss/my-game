@@ -31,3 +31,4 @@ The attached image is ONLY an identity reference (face, hair, outfit, sword). Ke
 - idle: raw/idle_a.png · slash: raw/slash_b.png (5프레임) · parry: raw/parry_a.png · hit: raw/hit_b.png
 - 변환: `python3 tools/pixelize_warm.py 64 56` / `python3 tools/pixelize_warm.py 96 86` — 초록 배경 제거와 번짐 제거, 밝기·채도 조금 올림, 31색 + 진한 갈색 외곽선 1px
 - 상세 버전: `python3 tools/pixelize_warm.py 96 86 48 0.8`, `python3 tools/pixelize_warm.py 128 116 48 0.8` (48색 + 축소 후 선명하게)
+- 얼굴 디테일 버전: `python3 tools/pixelize_warm.py 160 146 56 0.8`, `python3 tools/pixelize_warm.py 192 174 64 0.8`
