@@ -5,8 +5,10 @@ import sys, numpy as np
 from pathlib import Path
 from PIL import Image, ImageDraw
 CELL=int(sys.argv[1]); BODY=int(sys.argv[2]); GROUND=CELL-4
+NCOL=int(sys.argv[3]) if len(sys.argv)>3 else 31
+SHARP=float(sys.argv[4]) if len(sys.argv)>4 else 0
 root=Path(__file__).resolve().parents[1]/'art/sprites/doyun_warm'
-out=root/f'px{CELL}'; out.mkdir(exist_ok=True)
+out=root/(f'px{CELL}' if len(sys.argv)<4 else f'px{CELL}_c{NCOL}'); out.mkdir(exist_ok=True)
 PICK={'idle':('idle_a',4),'slash':('slash_b',5),'parry':('parry_a',4),'hit':('hit_b',3)}
 
 def load(name):
@@ -119,6 +121,10 @@ for act,(name,n) in PICK.items():
         alpha=A>0.45
         r_,g_,b_=rgb[...,0],rgb[...,1],rgb[...,2]
         rgb=np.dstack([r_,np.minimum(g_,np.maximum(r_,b_)+18),b_])
+        if SHARP:
+            from PIL import ImageFilter
+            im_=Image.fromarray(np.clip(rgb,0,255).astype(np.uint8)).filter(ImageFilter.UnsharpMask(radius=1.2,percent=int(SHARP*100),threshold=2))
+            rgb=np.array(im_).astype(float)
         rgb=255*(np.clip(rgb,0,255)/255)**0.85
         lum=rgb.mean(2,keepdims=True); rgb=np.clip(lum+(rgb-lum)*1.2,0,255)
         fr.append((np.clip(rgb,0,255).astype(np.uint8),alpha))
@@ -128,7 +134,7 @@ for act,(name,n) in PICK.items():
 # one shared palette for the whole character
 pix=np.concatenate(allpix).astype(np.uint8)
 sample=Image.fromarray(pix.reshape(1,-1,3))
-palimg=sample.quantize(colors=31,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE)
+palimg=sample.quantize(colors=NCOL,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE)
 def q(rgb,alpha):
     im=Image.fromarray(rgb).quantize(palette=palimg,dither=Image.Dither.NONE).convert('RGBA')
     arr=np.array(im); arr[...,3]=np.where(alpha,255,0); arr[~alpha]=0
