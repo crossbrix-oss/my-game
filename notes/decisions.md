@@ -25,3 +25,4 @@
   - 영어 제목 후보(Claude 제안, 미정): Before the Rooster Crows(추천) / Until the Rooster Crows / Rite Before Dawn / Last Rite Before Dawn
   - 무당 스킬 8종 초안 → design/기획-요약.md "무당 스킬"
 - 2026-12-19 — "그걸로 하자 . 그럼 아까 말했던 테스트 한번 돌려볼까?" (영어 제목: Before the Rooster Crows 확정. 두 번째 전투 시안으로 시험 진행)
+- 2026-12-19 — "그리고 아트워크도 한번 테스트 해보자구. 캐릭터 디자인이 필요할거 같아. 일단 캐릭터 디자인 참고 넘겨줄게" (캐릭터 아트 시험 시작. 참고 이미지 → design/art-reference/01-캐릭터-화풍-참고.png)
