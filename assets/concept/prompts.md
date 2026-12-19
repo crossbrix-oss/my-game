@@ -113,3 +113,66 @@ Character concept art for an anime game, one character, full body from head to s
 Character: the summoned spirit of Grigori Rasputin, the historical Russian mystic healer from the early 1900s. A tall, gaunt man around forty with long, center-parted dark brown hair down to the shoulders, a long untrimmed dark beard, and pale, unnervingly piercing grey eyes. Wears a simple long black peasant-style tunic belted at the waist with a thin cord, dark trousers tucked into worn black boots, and an open long coat in deep charcoal with a muted dark-violet lining, and a pale off-white collarless undershirt showing at the neck for contrast. One large hand raised slightly at chest height, fingers spread as if about to lay hands on someone in a healing blessing; the other hand hangs relaxed. Faint, murky grey-violet smoke curls around his fingertips, hinting at corrupted, impure power. As a summoned spirit, the hem of his coat fades softly into pale ink wash. Calm, magnetic and unsettling, not a cartoon villain.
 ```
 
+
+---
+
+## 4차 + 키아트 1차 (2026-12-20)
+모델: gemini-3-pro-image. 실행: `py -3 tools\nano_banana.py --prompt-file <파일> --ar <비율> --ref <참고> --out <파일>`
+
+- 키아트(단체, 어두운 배경): `prompts/10-keyart-v1.txt`, 16:9
+  - 참고 이미지: raw/01-hero-v3_b.png, raw/02-musashi-v3_a.png, raw/03-rasputin-v3_b.png
+  - 결과: raw/10-keyart-v1_a.png, raw/10-keyart-v1_b.png
+- 무사시 4차(짧은 칼을 왼쪽 허리에): `prompts/02-musashi-v4.txt`, 9:16, 참고 raw/02-musashi-v3_a.png
+  - 결과: raw/02-musashi-v4_a.png, raw/02-musashi-v4_b.png
+- 라스푸틴 4차(연기가 손에서 피어오르고 손목을 감싸게): `prompts/03-rasputin-v4.txt`, 9:16, 참고 raw/03-rasputin-v3_b.png
+  - 결과: raw/03-rasputin-v4_a.png, raw/03-rasputin-v4_b.png
+
+---
+
+## 새 화풍 1차: 플랫 그래픽 상반신 (2026-12-20)
+참고: design/art-reference/style-v2/01~08 (생성 도구에는 넣지 않음, 말로만 풀어 씀). 모델: gemini-3-pro-image, 비율 3:4, 참고 이미지 없음.
+- 공통 화풍 문장: `prompts/style-v2-base.txt`
+- 주인공(머스터드 노랑 배경): `prompts/21-hero-flat-v1.txt` → raw/21-hero-flat-v1_a.png, _b.png
+- 무사시(남색 배경): `prompts/22-musashi-flat-v1.txt` → raw/22-musashi-flat-v1_a.png, _b.png
+- 라스푸틴 여성판(보라 배경): `prompts/23-rasputin-flat-v1.txt` → raw/23-rasputin-flat-v1_a.png, _b.png
+
+### 같은 프롬프트를 코덱스로 (2026-12-20)
+- 요청서: handoff/2026-12-20-flat-portraits-codex.md (codex-cli 0.167, 내장 이미지 생성 image_gen, 1086×1448)
+- 결과: raw/21-hero-flat-codex_a/_b.png, raw/22-musashi-flat-codex_a/_b.png, raw/23-rasputin-flat-codex_a/_b.png
+
+## 새 화풍 2차 실험: 그라데이션 + 눈 묘사 + 살짝 어린 인상 (코덱스, 2026-12-20)
+- 공통 화풍 문장: `prompts/style-v3-base.txt`
+- 프롬프트: `prompts/31-hero-flat-v2.txt`, `prompts/32-musashi-flat-v2.txt`, `prompts/33-rasputin-flat-v2.txt`
+- 요청서: handoff/2026-12-20-flat-portraits-codex-v2.md (codex image_gen, 1086×1448)
+- 참고 이미지(우리 그림): raw/21-hero-flat-codex_a.png, raw/22-musashi-flat-codex_b.png, raw/23-rasputin-flat-codex_b.png
+- 결과: raw/31-hero-flat-v2-codex_a/_b.png, raw/32-musashi-flat-v2-codex_a/_b.png, raw/33-rasputin-flat-v2-codex_a/_b.png
+
+## 새 화풍 3차: 큰 머리·큰 눈 비율, 그라데이션 줄이기 (코덱스, 2026-12-20)
+- 공통 화풍 문장: `prompts/style-v4-base.txt` (참고: design/art-reference/style-v2/10, 11 — 말로만 풀어 씀)
+- 프롬프트: `prompts/41-hero-flat-v3.txt`, `prompts/42-musashi-flat-v3.txt`, `prompts/43-rasputin-flat-v3.txt`
+- 요청서: handoff/2026-12-20-flat-portraits-codex-v3.md (codex image_gen, 1086×1448, 허리까지 반신)
+- a안: 우리 그림(21-hero-flat-codex_a, 22-musashi-flat-codex_b, 23-rasputin-flat-codex_b)을 디자인 참고로 넣음 / b안: 참고 이미지 없음
+- 결과: raw/41-hero-flat-v3-codex_a/_b.png, raw/42-musashi-flat-v3-codex_a/_b.png, raw/43-rasputin-flat-v3-codex_a/_b.png
+
+## 마감 실험: 동양풍 먹선 + 거친 종이 질감 (코덱스 편집, 2026-12-20)
+- 프롬프트: `prompts/50-ink-paper-finish.txt` (a안 은은하게 / b안 과감하게 지시를 코덱스가 덧붙임)
+- 요청서: handoff/2026-12-20-ink-paper-finish-codex.md (codex image_gen 편집, 1086×1448)
+- 원본 → 결과
+  - raw/21-hero-flat-codex_a.png → raw/51-hero-ink-codex_a/_b.png
+  - raw/22-musashi-flat-v2-dev-codex_a.png → raw/52-musashi-ink-codex_a/_b.png
+  - raw/23-rasputin-flat-codex_b.png → raw/53-rasputin-ink-codex_a/_b.png
+- 참고: 무사시 다듬기(`prompts/22-musashi-flat-v2-dev.txt`, handoff/2026-12-20-musashi-dev-codex.md)는 사용자 요청으로 중단했으나 raw/22-musashi-flat-v2-dev-codex_a/_b.png 는 저장됨
+
+## 무사시 새 디자인: 거친 떠돌이 검객 (코덱스, 2026-12-20)
+- 프롬프트: `prompts/62-musashi-flat-v3-rugged.txt` / 요청서: handoff/2026-12-20-musashi-rugged-codex.md
+- 참고 이미지(우리 그림): raw/21-hero-flat-codex_a.png, raw/23-rasputin-flat-codex_b.png (B안은 코덱스가 자기 초안도 추가 사용)
+- 결과: raw/62-musashi-rugged-codex_a.png, raw/62-musashi-rugged-codex_b.png
+
+## 흰 배경 확인본 (배경 지우기, 2026-12-20)
+- 도구: `py -3 tools/cutout_white.py assets/concept/cutout <그림...>` (가장자리와 이어진 배경색만 지움)
+- 결과: assets/concept/cutout/ 의 *_cutout.png(투명), *_white.png(흰 배경)
+
+## 게임용 최종본: 배경 없이(투명) 다시 그리기 (코덱스, 2026-12-20)
+- 요청서: handoff/2026-12-20-transparent-redraw-codex.md (codex image_gen, 1086×1448 RGBA)
+- 기준 → 결과: raw/21-hero-flat-codex_a.png → final/hero_bust.png, raw/62-musashi-rugged-codex_a.png → final/musashi_bust.png, raw/23-rasputin-flat-codex_b.png → final/rasputin_bust.png
+- 확인용 흰/어두운 배경 합성: cutout/*_bust_white.png, cutout/*_bust_dark.png
