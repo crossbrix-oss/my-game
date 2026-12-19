@@ -1,0 +1,47 @@
+body{color:#fff3d9;background:#090d20}
+main{background:#12172e}
+#field{background:linear-gradient(#10103312 55%,#11132b69),url(art/bg_night_alley.png) center 72%/100% 688px;image-rendering:pixelated}
+header,footer,#msg{background:#10152b;border-color:#686b8b}
+header{border-bottom:4px solid #3f4566}
+h1{font:900 32px Gungsuh,serif;color:#ffdb8c;text-shadow:3px 3px #52334a}
+h1:before{content:"";display:inline-block;width:10px;height:30px;vertical-align:middle;background:#538bda;box-shadow:10px 0 #e36454,20px 0 #ffd36c,30px 0 #fff4d5,40px 0 #050912;margin-right:56px}
+b,.cyan{color:#94dbff}small{color:#cbcde2}
+button,summary,.plate,.mark{background:#171f3b;border:2px solid #606c91;box-shadow:inset 0 0 0 3px #10152c,0 5px #080e22}
+button,summary,.plate,.mark{clip-path:polygon(0 6px,6px 6px,6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))}
+article{bottom:20px}
+article:before{content:"";position:absolute;bottom:104px;left:12%;width:76%;height:17px;border-radius:50%;background:#0c0d26aa}
+.actor,.ghost{position:relative;display:block;margin:10px auto 14px;height:auto;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 #111129) drop-shadow(0 0 5px #b7baff88)}
+.actor{left:50%;margin-left:0;translate:-50% 0}
+.ghost{height:350px}
+.plate{height:104px;background:#10152cf5;padding:10px 12px;font-size:18px;border-color:#8791ae}
+article:first-child .go{padding:2px 28px;font-size:17px}
+article:last-child .plate:first-child{height:auto;background:#201a37;border-color:#edb782}
+article:last-child b,.mark{color:#ffda91}
+.mark{font-size:18px;padding:6px 16px;background:#101529ed;border-color:#b99e74}
+article:nth-child(4){background:#11172a88;color:#fff!important}
+.bar{height:10px;background:#39415d;position:relative}
+.bar:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#10152c66 calc(10% - 2px) 10%)}
+.bar div{background:#69d9c6}article:first-child .bar div{background:#ffce71}article:last-child .bar div{background:#ef8678}
+#msg{background:#202744;border-block:2px solid #616987;font-size:20px}
+footer{background:linear-gradient(#171e38,#0c1023)}
+.skill{border-left:7px solid #f1bd67}
+.skill:disabled{border-left-color:#646d88;color:#98a0bb}
+.card:not(.bad){--ink:#315584;background:repeating-linear-gradient(0deg,#fff1 0 2px,transparent 2px 5px),linear-gradient(135deg,#fff5d8,#e9d2a3);color:var(--ink);border:2px solid #efce8e;box-shadow:inset 0 0 0 4px #fae9c4,inset 0 0 0 7px var(--ink)}
+.card[data-owner="1"]:not(.bad){--ink:#724369}
+.card[data-owner="-1"]:not(.bad){--ink:#34645c}
+.card i{background:#a54334;font-style:normal}
+.card strong{font-size:22px}
+.card svg{shape-rendering:crispEdges}
+.card:hover:enabled{filter:brightness(1.09) drop-shadow(0 0 5px #ffce76)}
+.go:enabled{background:#ffd478;color:#241e30;box-shadow:inset 0 0 0 4px #e0a35a,inset 0 0 0 6px #604434}
+.go:hover:enabled{background:#ffe6a1;color:#21172a}
+#veil:has(#dial){background:linear-gradient(90deg,#090e2244 15%,#090e22ed 46% 57%,#090e2266 85%);text-shadow:2px 2px 3px #050718}
+.cut{transform:none}.cut .actor{height:auto;scale:2;translate:0;transform-origin:bottom left;left:130px;bottom:24px}
+.awake{filter:drop-shadow(0 0 10px #ffe187)}
+.dash{animation:dash .42s steps(6)}.hurt{animation:hurt .42s steps(6)}
+@keyframes dash{35%{transform:translateX(38px)}}
+@keyframes hurt{20%,55%{transform:translateX(-16px);filter:brightness(2)}40%,75%{transform:translateX(6px)}}
+article:nth-child(4):before{display:none}
+#field{background-position:center,center 90%}
+#field:before{content:"";position:absolute;inset:0 0 auto;height:184px;background:url(art/bg_night_alley.png) center -163px/1920px 1080px;mask-image:radial-gradient(ellipse 153px 89px at 1144px 77px,black 68%,transparent)}
+article:last-child .plate:first-child{font-size:20px!important;white-space:nowrap}

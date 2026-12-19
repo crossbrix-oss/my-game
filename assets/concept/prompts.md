@@ -176,3 +176,41 @@ Character: the summoned spirit of Grigori Rasputin, the historical Russian mysti
 - 요청서: handoff/2026-12-20-transparent-redraw-codex.md (codex image_gen, 1086×1448 RGBA)
 - 기준 → 결과: raw/21-hero-flat-codex_a.png → final/hero_bust.png, raw/62-musashi-rugged-codex_a.png → final/musashi_bust.png, raw/23-rasputin-flat-codex_b.png → final/rasputin_bust.png
 - 확인용 흰/어두운 배경 합성: cutout/*_bust_white.png, cutout/*_bust_dark.png
+
+## 무사시 시험 세트: 전신 + 전투 자세 4 + 표정 6 (코덱스, 2026-12-20)
+- 요청서: handoff/2026-12-20-musashi-pilot-set-codex.md (codex image_gen, 모두 투명 배경)
+- 결과: assets/concept/pilot-musashi/ (musashi_full, musashi_idle/attack/parry/hit, musashi_face_neutral/smile/angry/surprised/sad/serious)
+- 코덱스 자체 판정: 실패 (전투 자세의 보폭·칼 길이, 표정마다 흉터·수염 세부가 조금씩 다름)
+- 비교용 모음: assets/concept/cutout/pilot_musashi_battle_sheet.png, pilot_musashi_face_sheet.png
+
+## 전투용 픽셀 스프라이트 1차 (나노바나나, 2026-12-20)
+- 화풍 문장: `prompts/style-sprite-pixel.txt` (참고: design/art-reference/sprite/01~05 — 말로만 풀어 씀)
+- 실행: `py -3 tools\nano_banana.py --prompt-file <파일> --ar 2:3 --ref <우리 그림> --out <파일>` (gemini-3-pro-image, 흰 배경)
+- 주인공: `prompts/71-hero-sprite.txt`, ref final/hero_bust.png → sprite/raw/71-hero-sprite_a/_b.png
+- 무사시: `prompts/72-musashi-sprite.txt`, ref final/musashi_bust.png + pilot-musashi/musashi_full.png → sprite/raw/72-musashi-sprite_a/_b.png
+- 라스푸틴: `prompts/73-rasputin-sprite.txt`, ref final/rasputin_bust.png → sprite/raw/73-rasputin-sprite_a/_b.png
+- 비교용 모음: assets/concept/sprite/sprite_v1_sheet.png
+
+## 전투용 픽셀 스프라이트 2차: 7등신, 나노바나나 vs 코덱스 (2026-12-20)
+- 화풍 문장: `prompts/style-sprite-pixel-v2.txt` (7등신, 오른쪽 향함, 160px 기준 문구)
+- 프롬프트: `prompts/81-hero-sprite-v2.txt`, `82-musashi-sprite-v2.txt`, `83-rasputin-sprite-v2.txt` (참고 이미지는 1차와 같음)
+- 나노바나나: sprite/raw/8x-*-sprite-v2_a/_b.png (gemini-3-pro-image)
+- 코덱스: handoff/2026-12-20-sprite-v2-codex.md → sprite/raw/8x-*-sprite-v2-codex.png (코덱스 자체 판정: 실패 — 무사시 옷 보라색, 배경 순백 아님)
+- 픽셀 정리: `py -3 tools/pixel_cleanup.py assets/concept/sprite/px c4 64 <원본들>` → sprite/px/*_px.png (투명 배경, 실제 크기), *_px_preview.png (4배)
+  - 처음 160칸/32색은 너무 거칠어 얼굴이 뭉개지고 작은 색(오방색 띠, 빨간 끈)이 사라짐 → 원본 칸 크기(3~4px)에 맞춘 c4, 64색, '서로 다른 색' 기준 팔레트로 고침
+- 비교 모음: sprite/sprite_v2_nano_sheet.png, sprite_v2_px_zoom.png, sprite_v2_nano_vs_codex.png
+- 코덱스 결과 픽셀 정리 (사용자 판단: 디자인은 코덱스가 낫다): 코덱스 그림은 한 칸이 약 5px →
+  `py -3 tools/pixel_cleanup.py assets/concept/sprite/px-codex c5 48 <코덱스 원본들>` → sprite/px-codex/ (키 약 300칸)
+  비교: sprite/sprite_v2_codex_px_full.png, sprite_v2_codex_px_zoom.png
+
+## 전투 자세 1차: 코덱스 디자인 → 나노바나나 (2026-12-20)
+- 프롬프트: assets/concept/prompts/battle/*.txt (style-sprite-pixel-v2 + "같은 캐릭터를 다음 프레임처럼, 자세만 바꿈" + 자세 설명)
+- 참고 이미지: sprite/raw/81·82·83-*-sprite-v2-codex.png (캐릭터별 1장), 1:1, gemini-3-pro-image
+- 자세: 주인공 대기/방울/부적/피격, 무사시 대기/공격/패링/피격, 라스푸틴 대기/회복/타락/피격
+- 원본: sprite/battle/raw/, 픽셀 정리(c4, 48색): sprite/battle/px/, 모음: sprite/battle_v1_sheet.png
+
+## 전투 자세 2차: 문제 그림 다시 뽑기 (2026-12-20)
+- 고친 프롬프트: prompts/battle/*_v2.txt (주인공 대기·방울: 갈색 머리 강조 / 주인공·무사시 피격: 왼쪽으로 밀려남 / 무사시 공격: 오른쪽으로 베기 / 라스푸틴 타락: 연기를 작게, 여백)
+- 각 a/b 2장 → 고른 것: hero_idle_v2_b, hero_bell_v2_a, hero_hit_v2_a, musashi_attack_v2_b, musashi_hit_v2_a, rasputin_corrupt_v2_a (나머지는 1차 그대로)
+- 크기 맞춤: 똑바로 선 키 300칸 기준, 자세별 비율(눈으로 잰 값)로 pixel_cleanup 높이 지정, 48색 → sprite/battle/v2/<캐릭터>_<자세>.png (배경 투명)
+- 모음(발 기준선 맞춤): sprite/battle_v2_sheet.png
