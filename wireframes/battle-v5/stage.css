@@ -134,3 +134,16 @@ kbd.pressed{transform:translateY(6px);border-bottom-width:3px}
 .crowded:not(:hover) small{left:10px;text-align:left;font-size:13px}
 .crowded:not(:hover) i{width:31px;font-size:18px}
 .crowded:not(:hover) em{font-size:28px}
+
+/* 2026-12-20 Claude: 공격 중 나머지 딤, 입력 표시는 필드 아래로 */
+article{transition:opacity .18s,filter .18s}
+.rest{opacity:.22;filter:grayscale(.7)}
+#field .empty,#field #group{transition:opacity .18s}
+#field.spot .empty{opacity:.15}
+main:has(#field.spot) #lines{opacity:.08}
+#veil.timing{background:linear-gradient(transparent 662px,#081420f2 662px)}
+#veil.timing #grade{top:672px;bottom:auto}
+#veil.timing #dial{top:822px}
+#veil.timing #meter{top:790px}
+#veil.timing #guide{top:922px;padding:8px 24px 12px;font-size:25px}
+#veil.timing #keys{margin-top:6px}

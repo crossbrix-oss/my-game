@@ -212,7 +212,7 @@ async function end(){
  unit(actor).classList.remove('warn')
  }
  if(all)charge(actor)
- else await runTo(actor,i)
+ else await runTo(actor,i,ready()?[0]:[])
  function strike(g){
  if(all)sweep()
  let penalty=s.weak[0]

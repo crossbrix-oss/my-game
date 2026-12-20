@@ -3,11 +3,13 @@ const unit=i=>$('unit'+i),bodyOf=i=>$('body'+i),hp=i=>i<2?s.hp[i]:s.foe[i-2]
 const maxHp=i=>[...C.hp,C.enemy,C.second][i]
 const pct=i=>100*hp(i)/maxHp(i)+'%'
 const units=[0,1,2,3]
+let spot=null
+function focus(ids){spot=ids;for(let i of units)unit(i).classList.toggle('rest',!!ids&&!ids.includes(i));$('field').classList.toggle('spot',!!ids)}
 function actor(i){
  let e=i-2,[n,h]=pattern(e),enemy=i>=2
  let tag=enemy?intent(e)+'　'+(h?power(e)+' × '+h+'　'+(area(e)?'전체':name(target(e))):'분노 +'+C.delay+' · 부정 +1'):
  i?(s.taunt.some(Boolean)?'최면':'부정 '+dirt()):'간파 '+s.eye+' / '+C.cap+(ready()?' · 패링 대기':'')
- return `<article id="unit${i}" class="${hp(i)?'':'dead'}">
+ return `<article id="unit${i}" class="${hp(i)?'':'dead'} ${spot&&!spot.includes(i)?'rest':''}">
  <div class="tag">${hp(i)?tag:'전투 불능'}</div>
  <div class="space"><div class="body" id="body${i}"><div class="shape"></div></div></div>
  <section><div class="row">${enemy?C.foes[e]:name(i)}<b id="num${i}">${hp(i)} / ${maxHp(i)}</b></div>
@@ -17,7 +19,7 @@ function actor(i){
 function render(){
  $('ui').innerHTML=`<header><strong>새벽닭이 울기 전에</strong><span>제 ${s.turn} 턴　 /　 <b>${s.enemyTurn?'원귀의 차례':'나의 차례'}</b></span>
  <span>뽑을 덱　${s.deck.length}　　 버린 카드　${s.bin.length}　　 부정　${dirt()}</span><button onclick="start()">↻ 다시 시작</button></header>
- <div id="field">${units.map(actor).join('')}<div class="empty">＋　빈자리</div>
+ <div id="field" class="${spot?'spot':''}">${units.map(actor).join('')}<div class="empty">＋　빈자리</div>
  ${area(0)&&s.foe[0]?'<div id="group"></div>':''}</div>
  <div id="msg"><span>${s.log}</span><b>${s.bell?'방울 × '+C.bell+'　':''}카드 드래그　 /　 ${s.enemyTurn?(ready()?'패링 · SPACE':'이번 턴 패링 없음 · 입력 없음'):s.link?'다음 카드 연계':'카드 기호에 맞춰 입력'}</b></div>
  <footer><div class="tools"><div class="row">무구　·　신기 <b id="ki">${s.ki} / ${C.need}</b><button ${s.ki<C.need?'disabled':''} onclick="choose('빙의할 동료',possess)">빙의</button></div>${bar(s.ki,C.need)}
@@ -46,7 +48,8 @@ function fx(cls,p,frames,time,delay=0){
  el.animate(frames,{duration:time,delay,fill:'both',easing:'ease-out'}).onfinish=()=>el.remove()
  return el
 }
-async function runTo(i,d){
+async function runTo(i,d,more=[]){
+ focus([i,d,...more])
  let el=bodyOf(i),x=center(bodyOf(d)).x-center(el).x
  el.style.zIndex='4'
  let to='translateX('+(x-Math.sign(x)*C.reach)+'px)'
@@ -57,6 +60,7 @@ async function home(i){
  let el=bodyOf(i)
  await el.animate([{transform:el.style.transform},{transform:'none'}],C.back).finished
  el.style.transform='';el.style.zIndex=''
+ focus(null)
 }
 function charge(i){
  fx('',center(bodyOf(i)),[{transform:'scale(.2)'},{transform:'scale(2)',opacity:.25}],(ready()?C.lead:C.charge)/C.speed).id='charge'
