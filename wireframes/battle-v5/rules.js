@@ -4,11 +4,15 @@ onresize=fit;fit()
 let s,tap,audio
 function tone(hz){
  if(!window.AudioContext)return
- audio??=new AudioContext()
- let osc=audio.createOscillator(),amp=audio.createGain(),t=audio.currentTime
- osc.frequency.value=hz;amp.gain.setValueAtTime(C.volume,t);amp.gain.exponentialRampToValueAtTime(C.quiet,t+C.decay)
- osc.connect(amp).connect(audio.destination);osc.start();osc.stop(t+C.sound)
+ audio??=new AudioContext();if(audio.state!=='running')audio.resume()
+ let t=audio.currentTime,amp=audio.createGain()
+ amp.gain.setValueAtTime(C.volume,t);amp.gain.exponentialRampToValueAtTime(C.quiet,t+C.decay);amp.connect(audio.destination)
+ for(let [k,type] of C.voices){
+  let osc=audio.createOscillator();osc.type=type;osc.frequency.value=hz*k
+  osc.connect(amp);osc.start(t);osc.stop(t+C.sound)
+ }
 }
+for(let ev of ['pointerdown','keydown'])addEventListener(ev,()=>{if(!window.AudioContext)return;audio??=new AudioContext();if(audio.state!=='running')audio.resume()},true)
 const living=()=>[0,1].filter(i=>s.hp[i]>0),bad=id=>C.curses.includes(id),count=id=>s.hand.filter(x=>x===id).length,
 dirt=()=>[...s.hand,...s.deck,...s.bin].filter(bad).length,cost=id=>C.free?0:A[id][2]+count(12)*C.tax,
 pat=()=>(s.turn-1)%C.patterns.length, ready=()=>s.hp[0]&&(s.guard||s.aw[0]), target=(e=0)=>s.taunt[e]&&s.hp[1]?1:s.targets[e],

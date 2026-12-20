@@ -13,6 +13,7 @@ $('options').insertAdjacentHTML('afterbegin',`
 <label><input type="checkbox" checked onchange="C.aid=this.checked"> 입력 보조 켜기</label>
 <label><input type="checkbox" onchange="C.free=this.checked;render()"> 비용 무시</label>
 <button onclick="s.foe=[C.enemy,C.second];render()">적 체력 회복</button>
+<button onclick="Object.values(C.tones).forEach((h,k)=>setTimeout(()=>tone(h),k*350))">소리 시험</button>
 <button onclick="s.energy=C.energy;render()">에너지 채우기</button>
 <h3>카드 손에 넣기</h3><div class="catalog">${A.map(([t,,,,,m],i)=>`<button onclick="add(${i});render()">${m}　${t}</button>`).join('')}</div>`)
 start()
