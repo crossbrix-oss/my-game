@@ -161,7 +161,7 @@ async function play(j,i){
  case 27:living().forEach(x=>help(x,b*dirt()));for(let n=perfect?d:c;n--;)s.log+=curse();break
  case 31:living().forEach(x=>help(x,a+(perfect?b:0),true));break
  }
- },null,single?actor:null,id)
+ },null,single?actor:null,id,actor)
  if(id===14)for(let k=0;k<grades.strikes&&s.foe[i];k++){hit(i,c,perfect);await wait(C.flash)}
  if(id===4&&grades.length===b&&grades.every(x=>!x))s.mark[i]=true
  if(id===18&&grades.length===a&&grades.every(x=>!x))s.eye=C.cap

@@ -9,6 +9,7 @@ for(let [k,[label,min,max,step]] of Object.entries(C.controls)){
  $('options').append(l)
 }
 $('options').insertAdjacentHTML('afterbegin',`
+<h3>입력 표시 방식 (비교)</h3><div class="catalog">${Object.entries(C.cueNames).map(([k,v])=>`<label><input type="radio" name="cue" ${k===C.cue?'checked':''} onchange="C.cue='${k}'"> ${v}</label>`).join('')}</div>
 <label><input type="checkbox" checked onchange="C.aid=this.checked"> 입력 보조 켜기</label>
 <label><input type="checkbox" onchange="C.free=this.checked;render()"> 비용 무시</label>
 <button onclick="s.foe=[C.enemy,C.second];render()">적 체력 회복</button>

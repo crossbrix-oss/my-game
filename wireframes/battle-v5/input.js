@@ -37,10 +37,10 @@ onpointercancel=onblur=cancelDrag
 oncontextmenu=e=>{e.preventDefault();cancelDrag()}
 $('stage').style.setProperty('--blink',C.blink+'ms')
 let release
-function sequence(m,title,hit,e,actor,id){
- return new Promise(done=>rhythm(m,title,done,hit,e,actor,id))
+function sequence(m,title,hit,e,actor,id,who){
+ return new Promise(done=>rhythm(m,title,done,hit,e,actor,id,who))
 }
-function rhythm(mode,title,done,hit,e,actor,id){
+function rhythm(mode,title,done,hit,e,actor,id,who){
  if(window.AudioContext){audio??=new AudioContext();audio.resume()}
  let duration=A[14][3][0]*C.secondMs
  let bell=mode==='방울',m=bell||mode==='원'?'●':mode
@@ -56,12 +56,20 @@ function rhythm(mode,title,done,hit,e,actor,id){
  let scale=()=>(s.bell?C.bell:1)*(par?s.wide?C.wide:1:C.normal)
  let good=()=>C.good*scale(),great=()=>C.perfect*scale()
  let key=()=>alt?idx%2?'KeyJ':'KeyF':'Space'
- let guide=id===27?'다섯 번째 박동에 한 번':guides[m]
+ let cue=meter?'ring':C.cue,poser=who??actor
+ let guide=id===27?'다섯 번째 박동에 한 번':cue!=='ring'&&!heart?C.cueHints[cue]+(alt?' · 표시된 키':''):guides[m]
  $('veil').className='timing'
  modal(`<div id="prompt">${m}　${title}　·　<span id="progress"></span></div>
  ${meter?'<div id="meter"><div id="fill"></div><div id="zone"></div><div id="gold"></div></div>':'<div id="dial"><div id="beat"></div><div id="moving"></div><span id="icon"></span></div>'}
  <div id="guide"><div>${guide}</div><div id="keys">${alt?'<kbd id="KeyF">F</kbd><kbd id="KeyJ">J</kbd>':'<kbd id="Space">SPACE</kbd><i id="mouse"></i>'}</div></div>
  <div id="grade">${rapid?'좋음 '+C.enough+'회　·　완벽 '+C.excellent+'회':'완벽 ±'+Math.round(great())+' ms　 /　 좋음 ±'+Math.round(good())+' ms'}</div>`)
+ $('veil').classList.add('cue-'+cue)
+ let mark=null,ticked=-1
+ if(cue==='target'){
+  let p=spot?center(bodyOf(spot[1])):poser!=null?center(bodyOf(poser)):{x:C.width/2,y:C.markUp*2}
+  mark=fx('mark',{x:p.x,y:p.y-C.markUp},[{opacity:1},{opacity:1}],1e7);mark.innerHTML='<i></i>'
+ }
+ function pose(w){if(poser==null)return;let b=bodyOf(poser);b.style.scale=String(1+C.swell*w);if(poser!==actor)b.style.translate='0px '+(-C.rise*w)+'px'}
  if(hold)for(let [k,n] of [['zone',good()],['gold',great()]]){
  $(k).style.left=100*(C.goal-n*C.speed/C.hold)+'%'
  $(k).style.width=200*n*C.speed/C.hold+'%'
@@ -76,6 +84,7 @@ function rhythm(mode,title,done,hit,e,actor,id){
  if(idx===r.total||stop){
  closed=true;tap=release=null
  if(actor!=null)bodyOf(actor).style.translate=''
+ pose(0);if(poser!=null)bodyOf(poser).style.translate='';mark?.remove()
  $('guide').remove();$(meter?'meter':'dial').remove()
  setTimeout(()=>{$('veil').className='';modal('');done(r)},C.result)
  }
@@ -128,8 +137,12 @@ function rhythm(mode,title,done,hit,e,actor,id){
  }
  ratio=sounded===beats.length?left/span:1-(u-prev)/beats[sounded]
  }
- if(actor!=null)bodyOf(actor).style.translate=(actor<2?1:-1)*C.push*Math.max(0,1-Math.abs(left)/C.lunge)+'px'
- if(par&&left<C.pre&&r.flash!==idx){flash(actor,false);r.flash=idx}
+ let wind=left>0?Math.max(0,Math.min(1,1-ratio)):0
+ if(actor!=null)bodyOf(actor).style.translate=(actor<2?1:-1)*C.push*Math.max(0,1-Math.abs(left)/C.lunge)+'px '+(cue==='pose'&&poser===actor?-C.rise*wind:0)+'px'
+ if(cue==='pose')pose(wind)
+ if((par||cue==='pose')&&left<C.pre&&r.flash!==idx&&(poser!=null||par)){flash(par?actor:poser,false);r.flash=idx}
+ if(mark){mark.firstChild.style.transform='scale('+wind+')';mark.classList.toggle('hot',left<=C.pre&&left>-good())}
+ if(cue==='sound'&&!heart)C.ticks.forEach((v,k)=>{if(left<=v&&left>0&&ticked<idx*9+k){ticked=idx*9+k;tone(C.tones.tick);$('field').animate([0,1,-1,0].map(x=>({translate:x*C.tickShake+'px'})),C.pulse)}})
  if(!heart&&left<=0&&r.sound!==idx){tone(bell?C.tones.bell:C.tones.hit);r.sound=idx}
  if(pending!==null&&left<=0||left< -good()){
  let g=pending??2;pending=null;judge(g);if(!closed)requestAnimationFrame(frame);return
@@ -138,7 +151,7 @@ function rhythm(mode,title,done,hit,e,actor,id){
  $('moving').style.transform='scale('+Math.max(0,1+ratio*C.zoom)+')'
  $('moving').style.borderColor=C.aid&&Math.abs(left)<=great()?'#ffda47':'#6afaff'
  for(let k of document.querySelectorAll('#keys kbd')){
- k.classList.toggle('active',k.id===key());k.classList.toggle('lit',k.id===key()&&Math.abs(left)<=good()+C.pre)
+ k.classList.toggle('active',k.id===key());k.classList.toggle('lit',cue==='ring'&&k.id===key()&&Math.abs(left)<=good()+C.pre)
  }
  $('progress').textContent=heart?'박동 '+sounded+' / '+beats.length:'입력 '+(idx+1)+' / '+r.total
  requestAnimationFrame(frame)

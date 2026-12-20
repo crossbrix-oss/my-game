@@ -147,3 +147,11 @@ main:has(#field.spot) #lines{opacity:.08}
 #veil.timing #meter{top:790px}
 #veil.timing #guide{top:922px;padding:8px 24px 12px;font-size:25px}
 #veil.timing #keys{margin-top:6px}
+
+/* 2026-12-20 Claude: 입력 표시 방식 비교 */
+#veil:not(.cue-ring) #dial{visibility:hidden}
+.mark{position:absolute;translate:-50% -50%;width:52px;height:52px;rotate:45deg;border:5px solid #ffffffcc;background:#0c1826aa;display:grid;place-items:center;z-index:6}
+.mark i{width:100%;height:100%;background:#6afaff;transform:scale(0)}
+.mark.hot{border-color:#fff;box-shadow:0 0 30px #ffe172}
+.mark.hot i{background:#ffe172}
+#options .catalog label{margin:4px}
