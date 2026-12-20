@@ -1,0 +1,222 @@
+const $=id=>document.getElementById(id), A=C.cards, pick=a=>a[Math.floor(Math.random()*a.length)]
+function fit(){let k=Math.min(innerWidth/C.width,innerHeight/C.height);$('stage').style.cssText='transform:scale('+k+');left:'+(innerWidth-C.width*k)/2+'px;top:'+(innerHeight-C.height*k)/2+'px'}
+onresize=fit;fit()
+let s,tap,audio
+function tone(hz){
+ if(!window.AudioContext)return
+ audio??=new AudioContext();if(audio.state!=='running')audio.resume()
+ let t=audio.currentTime,amp=audio.createGain()
+ amp.gain.setValueAtTime(C.volume,t);amp.gain.exponentialRampToValueAtTime(C.quiet,t+C.decay);amp.connect(audio.destination)
+ for(let [k,type] of C.voices){
+  let osc=audio.createOscillator();osc.type=type;osc.frequency.value=hz*k
+  osc.connect(amp);osc.start(t);osc.stop(t+C.sound)
+ }
+}
+for(let ev of ['pointerdown','keydown'])addEventListener(ev,()=>{if(!window.AudioContext)return;audio??=new AudioContext();if(audio.state!=='running')audio.resume()},true)
+const living=()=>[0,1].filter(i=>s.hp[i]>0),bad=id=>C.curses.includes(id),count=id=>s.hand.filter(x=>x===id).length,
+dirt=()=>[...s.hand,...s.deck,...s.bin].filter(bad).length,cost=id=>C.free?0:A[id][2]+count(12)*C.tax,
+pat=(e=0)=>actualPattern(e,C.practice>=0?C.practice:(s.turn-1+e)%C.ordinary), ready=()=>s.hp[0]&&s.guard, target=(e=0)=>s.taunt[e]&&s.hp[1]?1:s.targets[e],
+name=i=>C.names[i],bar=(n,m)=>`<div class="bar"><div style="width:${100*n/m}%"></div></div>`,
+shuffle=a=>{let b=[];while(a.length)b.push(...a.splice(Math.floor(Math.random()*a.length),1));return b}
+function start(){
+ $("effects").replaceChildren()
+ tap=null;$('veil').innerHTML='';$('panel').open=false
+ let deck=A.flatMap((a,id)=>Array(a[1]).fill(id))
+ for(let id of C.opening)deck.splice(deck.indexOf(id),1)
+ motion.length=0;spot=null
+ resetHints();s={...partState(),exile:[],nextEnergy:0,nextDraw:0,streak:0,breaks:[0,0],chain:0,until:-Infinity,unlock:-Infinity,mark:[false,false],bleed:[0,0],debuff:[0,0],peek:[],taunt:[],hp:[...C.hp],aw:[0,0],armor:[0,0],deck:shuffle(deck).concat([...C.opening].reverse()),hand:[],bin:[],foe:[C.enemy,C.second],weak:[0,0],turn:1,ki:0,eye:0,rage:0,log:'무사시는 항상 막기 가능 · 간파의 자세로 동료 보호 · 보라색 잡기는 방어도 필요'}
+ draw()
+}
+function heal(i,n){if(s.hp[i])s.hp[i]=Math.min(C.hp[i],s.hp[i]+n)}
+function add(id){
+ if(s.hand.length>=C.limit){s.bin.push(id);s.log='손이 가득 참 · '+A[id][0]+' 버림';return}
+ s.hand.push(id)
+ if(bad(id)&&s.aw[1]&&s.hp[1]){living().forEach(i=>heal(i,C.regen));s.log+=' · 전체 회복'}
+}
+function take(n){
+ while(n--){
+ if(!s.deck.length)s.deck=shuffle(s.bin)
+ if(!s.deck.length)break
+ add(s.deck.pop())
+ }
+}
+function draw(){
+ s.energy=Math.max(0,C.energy+s.nextEnergy);s.nextEnergy=0;s.targets=s.foe.map(()=>living().includes(C.aimAt)?C.aimAt:pick(living()))
+ rollTarget();plan()
+ s.guard=s.link=s.safe=false;s.last=-1;s.armor=[0,0];s.immortal=[]
+ take(C.draw+s.nextDraw);s.nextDraw=0;render()
+}
+
+function modal(html){$('panel').inert=!!html||!!s.busy;$('panel').open=false;$('veil').innerHTML=html;$('ui').inert=!!html||!!s.busy}
+function choose(title,cb,ids=living()){
+ modal('<h2>'+title+' 선택</h2>'+ids.map(i=>'<button class="pick">'+(title==='제거할 부정'?A[s.hand[i]][0]:name(i)+'　'+s.hp[i]+' / '+C.hp[i])+'</button>').join('')+'<button onclick="modal(\'\')">취소</button>')
+ document.querySelectorAll('.pick').forEach((b,j)=>b.onclick=()=>{modal('');cb(ids[j])})
+}
+function gain(n){s.ki=Math.min(C.need,s.ki+n)}
+function see(){s.eye=Math.min(C.cap,s.eye+A[3][3][0])}
+function finish(){
+ render()
+ if(s.foe.some(Boolean)&&living().length)return false
+ modal('<h2>'+(s.foe.some(Boolean)?'새벽닭이 울었다… 굿 실패':'한이 풀렸다')+'</h2><button class="go" onclick="start()">다시 시작</button>');return true
+}
+function curse(){let id=pick(C.curses);s.deck=shuffle([...s.deck,id]);return ' · '+A[id][0]+' 추가'}
+function possess(i){
+ tone(C.tones.spirit);s.ki=0;s.aw[i]=C.duration
+ modal(`<b>빙의 · ${C.duration}턴 각성</b><h2>${C.past[i]}</h2><p>${C.quotes[i]}</p>`)
+ s.log=i?'부정을 뽑으면 동료 전체 회복 '+C.regen:'간파의 자세 강화 · 완벽 반격 × '+C.awakeCounter
+ setTimeout(()=>{modal('');render()},C.cut)
+}
+function hurt(i,n){
+ let block=Math.min(n,s.armor[i]),old=s.hp[i]
+ s.armor[i]-=block;s.hp[i]=Math.max(s.immortal[i]?C.floor:0,old-n+block);return old-s.hp[i]
+}
+const attacks=id=>A[id][6]==='적 1',ally=id=>A[id][6]==='아군 1'
+const source=id=>A[id][4]<0?living()[0]:A[id][4]
+const pattern=e=>[e?C.bite:[C.swift,C.heavy,C.heavy,C.grab,C.heavy][pat(e)],pat(e)===0?C.hits:1]
+const area=()=>false
+const intent=e=>C.patterns[pat(e)]
+const wait=t=>new Promise(resolve=>setTimeout(resolve,t))
+function damage(e,n,marked=true){
+ if(marked&&n>0&&s.mark[e]){n+=C.mark;s.mark[e]=false}
+ s.foe[e]=Math.max(0,s.foe[e]-n);return n
+}
+const linked=h=>s.link||h>=0&&s.last>=0&&s.last!==h
+function blocked(id){
+ if(id===37&&!s.bin.length)return '버린 카드 필요'
+ if(id===36&&!s.deck.length&&!s.bin.length)return '덱이 비었습니다'
+ if(bad(id))return '사용 불가'
+ if(!s.hp[source(id)])return '전투 불능'
+ if(cost(id)>s.energy)return '에너지 부족'
+ if(id===3&&ready())return '패링 대기 중'
+ if([21,28].includes(id)&&!s.hand.some(bad))return '손에 부정 필요'
+ return ''
+}
+function cleanse(remove=false){
+ for(let pile of remove?[s.hand]:[s.hand,s.deck]){
+ let j=pile.findIndex(bad)
+ if(j<0)continue
+ let [id]=pile.splice(j,1)
+ ;(remove?s.exile:s.bin).push(id)
+ s.log+=' · '+A[id][0]+(remove?' 제거':' 버림');return
+ }
+}
+async function play(j,i,part=3){
+ let id=s.hand[j], [title,,,[a,b,c,d,f],h,m,t]=A[id],actor=source(id)
+ if(s.busy||blocked(id))return
+ let bonus=s.chain
+ let combo=linked(h),paid=cost(id),single=attacks(id)&&![16,26].includes(id)
+ s.last=h;s.link=id===30
+ s.busy=true;s.log=title;s.energy-=paid;(t==='무구'?s.exile:s.bin).push(...s.hand.splice(j,1));render()
+ function hit(e,n,p=false,zone=part){
+ if(!s.foe[e])return
+ let crit=s.breaks[e]>=C.maxBreak&&n>0
+ if(crit){s.breaks[e]=0;showBreak(e);s.log+=' · 치명타';p=true}
+ let v=damage(e,armDamage(actor,Math.max(0,n+bonus-s.weak[actor])*(crit?C.critical:1)));
+ if(single&&zone>=0)buildPart(e,zone,v);bonus=0;s.weak[actor]=0
+ impact(e+2,v,'피해',p,actor);s.log+=' · 피해 '+v
+ }
+ function help(x,n,armor=false){
+ let old=s.hp[x]
+ if(armor)s.armor[x]+=n;else {heal(x,n);if(h===1&&n>0)mend(x)}
+ impact(x,armor?n:s.hp[x]-old,armor?'방어':'회복',perfect)
+ }
+ if(single)await runTo(actor,i+2)
+ let perfect=false
+ if(m==='↯'){
+ let total=id===5?d:b,eye=s.eye
+ if(id===21)cleanse(true)
+ perfect=await chainAttack(id===21?null:i,actor,part,total,(k,z)=>{
+ if(id===21){help(actor,a);return false}
+ let n=id===24&&s.hp[actor]*c<=C.hp[actor]?a*c:a
+ if(id===5&&!k){n+=eye*b;s.eye=0}
+ hit(i,n,false,z);return !s.foe[i]
+ })
+ if(perfect)switch(id){
+ case 4:s.mark[i]=true;break
+ case 5:if(eye)s.eye=c;break
+ case 14:s.bleed[i]+=c;break
+ case 18:s.eye=C.cap;break
+ case 21:s.energy+=paid;break
+ case 24:cleanse();break
+ }
+ }else{
+ let shot
+ if(m==='♥')perfect=await heartbeat(id)
+ if(m==='━'){shot=await focusAim(id,i,part,actor);perfect=shot.perfect}
+ if(t==='적 전체')sweep()
+ if(single)animatePose(actor,'cut','idle',C.recover)
+ switch(id){
+ case 1:hit(i,a);if(part===1)s.mark[i]=true;break
+ case 2:hit(i,a);if(part===0)see();break
+ case 6:help(i,a+(perfect?c:0));s.log+=curse();break
+ case 8:case 23:
+ for(let e of enemies()){
+ hit(e,id===8?a*dirt():a,perfect)
+ if(id===23)weaken(e,perfect?c:b)
+ }
+ if(id===8&&perfect)cleanse();break
+ case 9:hit(i,b,perfect);cleanse();if(perfect)weaken(i,d);break
+ case 13:{
+ let crit=perfect&&s.eye>0
+ if(shot.zone<0){
+ let v=damage(i,armDamage(actor,c),false)
+ impact(i+2,v,'피해',false,actor,true);s.log+=' · 피해 '+v;break
+ }
+ hit(i,Math.round(a+(b-a)*shot.ratio)*(crit?C.critical:1),perfect,shot.zone)
+ if(crit)s.eye=0;break}
+ case 17:hit(i,a+b*dirt());if(part===2)cleanse();break
+ case 20:living().forEach(x=>help(x,perfect?c:a));if(!perfect)s.log+=curse();break
+ case 22:hit(i,b+dirt(),perfect);s.bleed[i]+=c+(perfect?d:0);break
+ case 26:s.taunt[i]=true;if(perfect)weaken(i,b);break
+ case 27:living().forEach(x=>help(x,b*dirt()));for(let n=perfect?d:c;n--;)s.log+=curse();break
+ case 31:living().forEach(x=>help(x,a+(perfect?b:0),true));break
+ }
+ }
+ if(['♥','━','↯'].includes(m)){
+ s.chain=perfect?Math.min(C.maxChain,s.chain+1):0
+ if(perfect)gain(C.spirit)
+ }
+ if(t==='무구')await relic(id,a,b)
+ switch(id){
+ case 0:help(i,a,true);break
+ case 3:s.guard=true;s.log+=' · 적 턴에 SPACE';break
+ case 7:help(i,a,true);s.immortal[i]=true;break
+ case 15:help(actor,a,true);s.wide=true;break
+ case 16:s.peek[i]=true;see();s.log+=' · '+forecast(i);break
+ case 19:s.immortal[i]=true;if(combo){s.safe=true;s.log+=' · 연계 성공 · 패링 실패 피해 0'}break
+ case 25:help(i,a);s.log+=curse();break
+ case 28:cleanse(true);break
+ case 29:take(a);break
+ case 30:s.log+=' · 다음 카드 연계';break
+ }
+ if(single){await wait(C.flash);await home(actor)}
+ if([0,7,15,25,14].includes(id))await wait(C.trail+C.slide)
+ s.busy=false;finish()
+}
+const enemies=()=>[0,1].filter(e=>s.foe[e])
+const weaken=(e,n)=>s.debuff[e]=Math.max(n,s.debuff[e])
+const power=e=>Math.round(Math.max(0,pattern(e)[0]-(s.debuff[e]?C.weak:0))*(broken(e,1)?C.reduced:1))
+async function end(){
+ if(s.busy)return
+ s.busy=s.enemyTurn=true;render();$('panel').open=false
+ let pain=count(11)*C.thirst
+ let keep=id=>A[id][7].includes('보존')
+ s.bin.push(...s.hand.filter(id=>!keep(id)));s.hand=s.hand.filter(keep)
+ for(let e of enemies())if(s.bleed[e]){
+ impact(e+2,damage(e,s.bleed[e]--),'피해');await wait(C.trail+C.slide)
+ }
+ if(pain){let x=target();impact(x,hurt(x,pain),'피해');await wait(C.result)}
+ for(let e of [0,1]){
+ if(!s.foe[e]||!living().length)continue
+ if(!s.hp[s.targets[e]])s.targets[e]=pick(living())
+ if(s.stun[e]){
+ s.stun[e]=false;s.log=C.foes[e]+' · 기절로 행동 생략';s.taunt[e]=s.peek[e]=false;render();await wait(C.result);continue
+ }
+ await assault(e)
+ }
+ s.enemyTurn=false;s.until=s.unlock=-Infinity;motion[0]=null
+ if(finish())return
+ s.debuff=s.debuff.map(x=>Math.max(0,x-1));s.aw=s.aw.map(x=>Math.max(0,x-1));s.turn++;s.busy=s.enemyTurn=false;draw()
+}
+
+
