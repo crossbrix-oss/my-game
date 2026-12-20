@@ -214,3 +214,17 @@ Character: the summoned spirit of Grigori Rasputin, the historical Russian mysti
 - 각 a/b 2장 → 고른 것: hero_idle_v2_b, hero_bell_v2_a, hero_hit_v2_a, musashi_attack_v2_b, musashi_hit_v2_a, rasputin_corrupt_v2_a (나머지는 1차 그대로)
 - 크기 맞춤: 똑바로 선 키 300칸 기준, 자세별 비율(눈으로 잰 값)로 pixel_cleanup 높이 지정, 48색 → sprite/battle/v2/<캐릭터>_<자세>.png (배경 투명)
 - 모음(발 기준선 맞춤): sprite/battle_v2_sheet.png
+
+## 대화용 표정 세트 1차: 확정본 얼굴 부분 편집 (2026-12-21)
+- 요청서: handoff/2026-12-21-expressions-{hero,musashi,rasputin}-codex.md (코덱스, OpenAI 내장 이미지 생성, 세 개 동시 실행)
+- 편집 원본: assets/concept/final/<캐릭터>_bust.png. 눈·눈썹·입·볼만 바꾸고 원본 위에 부드러운 가장자리로 합성. 평소 = 확정본.
+- 결과: assets/concept/expressions/<캐릭터>/*_face_*.png (1086×1448, 투명), 모음 expressions/expressions_v1_sheet.png
+
+## 위인 8명 상반신 1차 (2026-12-21)
+- 프롬프트: prompts/101-yisunsin, 102-jeanne, 103-nightingale, 104-curie, 105-beethoven, 106-vangogh, 107-sejong, 108-cleopatra (-flat-v1.txt)
+- 코덱스(OpenAI 내장 이미지 생성), 요청서 handoff/2026-12-21-heroes8-bust-1~4-codex.md, 참고 이미지: final/ 확정본 3장(화풍만)
+- 결과: raw/10x-*-flat-codex.png (1086×1448, 투명), 모음 heroes_bust_v1_sheet.png
+
+- 2차(2026-12-21): 수정 + 비율 맞춤 요청서 handoff/2026-12-21-heroes8-bust-v2-1~4-codex.md → raw/10x-*-flat-codex-v2.png
+  - 얼굴 크기 맞춤(Claude, PIL 확대): 눈~턱 약 310px, 눈 높이 500px(머리·모자가 잘리지 않게 일부는 545~560px) → raw/10x-*-flat-codex-v2-fit.png, 모음 heroes_bust_v2_sheet.png
+

@@ -175,3 +175,8 @@
 - 결과: assets/concept/raw/10x-*-flat-codex.png, 모음 assets/concept/heroes_bust_v1_sheet.png. 사용자 검수 전.
 - 2026-12-21 카드 섞기 교차 검수: 코덱스(지적 높음 1·중간 1·낮음 1 → Claude가 고침, wireframes/battle-v8/handoff/cross-review-2.md), 제미나이 "제미나이로 검수 한번 돌려줘"(통과, 낮음 2건은 필수 아님, handoff/gemini-review.md). 재현 검사 후 코덱스 재확인은 사용 한도로 중단.
 - 2026-12-21 "아니 돌리지말자" / "저장하자" → 자동 검사(checks.cjs, browser.cjs, special.cjs)는 돌리지 않은 채 저장한다.
+
+- 2026-12-21 "수정사항 고쳐주고 각각 얼굴이랑 전체 비율 다 맞춰줘" → 코덱스로 8명 다시 그림(handoff/2026-12-21-heroes8-bust-v2-1~4-codex.md): 이순신 흉터 없앰, 나이팅게일 단순한 간호사 모자, 세종 모자 날개 작게·따뜻한 미소, 눈 높이 약 500px로 맞춤 → raw/10x-*-flat-codex-v2.png.
+  - Claude가 요청서에 적은 얼굴 크기 기준(눈~턱 245px)이 틀렸다(확정본 실제 값: 주인공·라스푸틴 320, 무사시 약 250~280). 그래서 Claude가 v2를 눈 위치 기준으로 1.05~1.29배 키워 눈~턱 약 310px로 맞춤 → raw/10x-*-flat-codex-v2-fit.png. 모음: assets/concept/heroes_bust_v2_sheet.png. 사용자 검수 전.
+  - 코덱스 한도에 걸렸을 때 나노바나나로 세 장 고치기를 시험했지만 쓰지 않음(사용자: "코덱스 충전했는디?? 한번 다시 확인해보고 실행해줘").
+- 2026-12-21 "이대로 정해" → 위인 11명 상반신 확정. 새 8명은 raw/10x-*-flat-codex-v2-fit.png를 assets/concept/final/<이름>_bust.png로 복사(yisunsin, jeanne, nightingale, curie, beethoven, vangogh, sejong, cleopatra). 대표색도 Claude 제안대로 확정.
