@@ -1,0 +1,151 @@
+*{box-sizing:border-box}
+body{margin:0;background:#101923;color:#edf4fa;font:600 20px "Malgun Gothic",sans-serif;overflow:hidden;user-select:none}
+main{position:absolute;width:1920px;height:1080px;transform-origin:0 0;background:#20303e;overflow:hidden}
+header,footer,.row,#msg{display:flex;align-items:center;justify-content:space-between}
+header,footer{background:#14212e;padding:0 46px}
+header{height:88px;padding-right:208px}
+header strong{font-size:27px}
+button,summary{font:inherit;color:inherit;cursor:pointer;padding:12px 22px;background:#213649;border:1px solid #557183;border-radius:6px}
+button:enabled:hover,summary:hover{border-color:#77eee2}
+button:disabled{opacity:.52;cursor:default}
+details{position:absolute;right:40px;top:17px;z-index:10;background:#14212e}
+details[open]{width:345px;padding:16px;border:1px solid #74ece1}
+label{display:block;margin:16px}input{width:100%}
+b,.turn p{color:#82f3de}small{font-size:17px;color:#bed0df}
+#field{height:574px;position:relative}
+article{position:absolute;bottom:38px;width:294px;text-align:center;padding:12px;border:2px solid transparent;border-radius:14px}
+#unit0{left:66px;--color:#77caff}
+#unit1{left:412px;--color:#c69efa}
+#unit2{left:1178px;--color:#ffda78}
+#unit3{left:1558px;--color:#ffa584}
+.empty{position:absolute;left:804px;bottom:52px;text-align:center;width:190px;padding:36px 0;border:2px dashed #577085;color:#9fb3c4}
+.tag{position:relative;z-index:4;white-space:nowrap;font-size:18px;margin:0 -22px;line-height:48px;color:var(--color);background:#152330;border:1px solid currentColor;border-radius:25px}
+.space{height:274px;display:grid;place-items:center}
+.body,.shape{width:138px;height:164px;position:relative}
+.body{z-index:2;pointer-events:none}
+article section{background:#12202d;padding:16px;border-radius:7px;font-size:18px}
+article b{color:var(--color)}
+.life,.bar{height:11px;background:#415367;margin:14px 0 10px;position:relative}
+.life div,.bar div{position:absolute;height:100%;background:#70e9d3}
+.life .trail{background:white}
+.life .fill{background:var(--color)}
+.life .armor{background:#549bff;bottom:100%;height:6px;max-width:100%}
+.dead,.dim{opacity:.29}
+.valid{background:#ffffff0b;border-color:var(--color)}
+.over{box-shadow:0 0 26px var(--color);border-color:white}
+#group{position:absolute;inset:36px auto 24px 32px;width:714px;border:3px dashed #ffda78;border-radius:32px;pointer-events:none}
+#msg{background:#1a2a39;height:68px;padding:0 48px;font-size:19px}
+footer{height:350px}
+.tools{width:328px}.skill{width:100%;text-align:left;margin-top:12px;line-height:1.55}
+.turn{text-align:center;width:245px;font-size:25px}
+.turn button{background:#84efdb;color:#10202b;width:100%;height:80px;font-size:29px}
+#hand{display:flex;gap:15px;justify-content:center;width:1120px}
+.card{width:210px;height:280px;position:relative;text-align:center;padding:22px 14px;cursor:grab;touch-action:none;border:3px solid #5777a2;background:#192c4c;box-shadow:inset 0 0 0 5px #101b2c}
+.purple{background:#432960;border-color:#b495dd;border-radius:50% 50% 6px 6px / 20% 20% 6px 6px;padding-top:36px}
+.paper{background:#f6d569;color:#493819;border:6px double #805a1b;box-shadow:none}
+.bad{background:#4c535c;border-color:#97a2ae}
+.card i{background:#15212e;color:white;font:700 22px/38px sans-serif;width:38px;border-radius:50%}
+.card strong{display:block;font-size:22px;letter-spacing:-1.5px;padding:12px 0;margin-top:18px;border-block:1px solid}
+.card p{font-size:17px;line-height:1.52}
+.off{cursor:default;opacity:.62}
+aside{display:none;position:absolute;bottom:0;background:#0e1b27;color:#e6eff8;border:1px solid #8db6c9;padding:18px;width:365px;font-size:15px;text-align:left;line-height:1.85}
+aside p{margin:4px 0}aside hr{border:0;border-top:1px solid #506778}
+main:not(.drag) .card:hover{opacity:1;z-index:8;transform:translateY(-45px) scale(1.18)}
+main:not(.drag) .card:hover aside{display:block}
+.drag .card:not(.held){opacity:.4}.held{outline:3px solid white}
+#aim,#effects,#veil,#preview{position:absolute;inset:0;pointer-events:none}
+#aim{z-index:3}#aim path:not(marker path){fill:none;stroke-width:3;stroke-dasharray:9 8;marker-end:url(#tip)}
+#aim #arrow{stroke:#88ffdf;stroke-width:5;stroke-dasharray:none}
+.drag #lines{opacity:.12}
+#preview{inset:auto;z-index:6}
+#preview:not(:empty),#prompt{padding:14px 24px;background:#091928;color:#93ffdf;border:1px solid;border-radius:9px;white-space:nowrap}
+#effects{z-index:5}
+#veil:not(:empty){pointer-events:auto;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#091521dc}
+#veil.timing{background:transparent}
+#prompt{position:absolute;top:16px;text-align:center}
+#dial,.burst,.float,#charge{position:absolute;translate:-50% -50%;pointer-events:none}
+#dial,#dial div,.burst,#charge{width:172px;height:172px;border:4px solid white;border-radius:50%}
+#dial{display:grid;place-items:center;background:#0c182680}
+#dial div{position:absolute;border:6px solid #75fff0}
+#dial #beat{background:#dfbaff;border:none;opacity:0}
+#icon{font-size:36px;z-index:1;text-shadow:0 2px 6px #152330}
+#grade{position:absolute;bottom:350px;background:#10212e;padding:10px 24px;font-size:30px}
+.perfect{color:#ffdc57}
+.float{font-size:48px;text-shadow:0 3px 6px #182535;white-space:nowrap;z-index:4}
+.float.perfect{font-size:72px}
+.burst:after{content:"";position:absolute;background:white;width:240px;height:8px;top:50%;left:-38px;transform:rotate(-39deg)}
+.band{position:absolute;inset:25% 0 auto;height:180px;background:#ffdc5770;border-block:6px solid #ffe895}
+#charge{border:9px solid #ffdc57}
+
+
+#prompt{top:0;left:0;width:100%;height:88px;line-height:58px;border:0;border-radius:0}
+#grade{width:100%;text-align:center;line-height:48px}
+.float{ -webkit-text-stroke:1.5px #172133 }
+
+
+#hand{position:relative;height:280px}
+.card{position:absolute;transform:rotate(var(--tilt));padding:16px 12px;border-radius:14px}
+.card.purple{padding-top:23px;border-radius:32px 32px 9px 9px}
+.card strong{font-size:21px;margin-top:10px;padding:9px 0}
+.card em{font:800 34px/40px sans-serif}
+.card p{margin:10px 0;line-height:1.45;word-break:keep-all}
+.card small{color:inherit;font-size:15px;position:absolute;bottom:12px;left:0;right:0}
+.card.off{opacity:1;filter:saturate(.5) brightness(.78)}
+.card:hover{filter:none}
+aside{pointer-events:none}
+article small span{display:inline-block;color:#ffe69c;cursor:help;font-size:15px;margin:0 2px}
+details[open]{width:540px;max-height:1030px;overflow:auto;box-shadow:0 12px 50px #09121f}
+#options label{margin:9px;font-size:17px}
+#options input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
+.catalog{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.catalog button{text-align:left;padding:8px;font-size:17px}
+h3{margin:18px 0 10px}
+#dial{left:50%;top:310px;border:8px solid white;background:#10202f}
+#dial #moving{width:172px;height:172px}
+#prompt{font-size:32px}
+#guide{position:absolute;top:492px;background:#0b1a29f5;padding:12px 24px 18px;border-radius:12px;text-align:center;font-size:27px}
+#keys{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:12px}
+kbd{display:inline-block;background:#293f55;color:#f7fafb;border:3px solid #c7e7f0;border-bottom-width:8px;border-radius:12px;font:800 36px/60px sans-serif;padding:0 28px}
+kbd.active{border-color:#76ffe6}
+#keys kbd:not(.active):not(#Space){opacity:.46}
+kbd.lit{background:#ffe172;color:#152335;box-shadow:0 0 24px #ffe17299}
+kbd.pressed{transform:translateY(6px);border-bottom-width:3px}
+#mouse{width:39px;height:59px;border-radius:22px;border:3px solid white;background:conic-gradient(from 270deg at 50% 45%,#80ffe8 90deg,transparent 0)}
+.crowded:not(:hover) strong{font-size:17px;line-height:1.35;width:76px;word-break:keep-all;text-align:left;letter-spacing:-1px}
+.crowded:not(:hover) p{display:none}
+.crowded:not(:hover) .row{justify-content:flex-start;gap:4px;font-size:0}
+.crowded:not(:hover) small{left:10px;text-align:left;font-size:13px}
+.crowded:not(:hover) i{width:31px;font-size:18px}
+.crowded:not(:hover) em{font-size:28px}
+
+/* 2026-12-20 Claude: 공격 중 나머지 딤, 입력 표시는 필드 아래로 */
+article{transition:opacity .18s,filter .18s}
+.rest{opacity:.22;filter:grayscale(.7)}
+#field .empty,#field #group{transition:opacity .18s}
+#field.spot .empty{opacity:.15}
+main:has(#field.spot) #lines{opacity:.08}
+#veil.timing{background:linear-gradient(transparent 662px,#081420f2 662px)}
+#veil.timing #grade{top:672px;bottom:auto}
+#veil.timing #dial{top:822px}
+#veil.timing #guide{top:922px;padding:8px 24px 12px;font-size:25px}
+#veil.timing #keys{margin-top:6px}
+
+/* 2026-12-20 Claude: 입력 표시 방식 비교 */
+#veil:not(.cue-ring) #dial{visibility:hidden}
+#options .catalog label{margin:4px}
+select{font:inherit;color:#eefbff;background:#20394d;padding:7px}
+.puppet{overflow:visible;stroke:var(--color);stroke-linecap:round;stroke-linejoin:round;stroke-width:7;fill:none}
+.puppet circle{fill:#152330;stroke-width:3}
+.puppet .weapon{stroke-width:5}
+.puppet .detail{stroke-width:3}
+.grab{--color:#d577ff;filter:drop-shadow(0 0 13px #bf32ff) drop-shadow(0 0 6px #eb9aff)}
+.balance,.spacer{height:6px;margin-bottom:8px}
+.balance{background:#344455}.balance div{height:100%;background:#ffbe57;transition:width .15s}
+.spark{position:absolute;width:36px;height:4px;background:#fff4aa;box-shadow:0 0 12px #ff9522}
+#reaction{position:absolute;translate:-50% -50%;font-size:66px;line-height:92px;background:#ffe28a;color:#14212e;border-color:#fff}
+#effects:has(#reaction){z-index:13}
+#field article section{height:126px}
+#field .tag{font-size:16px}
+#options input[type=radio]{width:auto}
+#msg span{max-width:1280px}
+[hidden]{display:none!important}

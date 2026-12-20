@@ -1,0 +1,38 @@
+.tools{width:340px}
+.tools>small,#special>small{font-size:15px}
+.pair{display:flex;gap:12px;margin:14px 0}
+.ultimate{position:relative;width:158px;padding:4px;border-radius:12px;background:conic-gradient(#f9d883 var(--charge),#455460 0);touch-action:none}
+.ultimate>div{display:grid;justify-items:center;align-content:space-between;background:#192732;padding:15px 0;border-radius:9px;height:196px}
+.ultimate.off{opacity:1}
+.ultimate.off>div{color:#91a3b2;background:#101a23}
+.ultimate.off small{color:#8193a3}
+.ultimate em{font:42px Georgia}
+.ultimate strong{font-size:17px;letter-spacing:-1px}
+.ultimate small{font-size:15px}
+.ultimate.ready{cursor:grab;color:#ffe7a4;box-shadow:0 0 20px #ffd56788}
+.ultimate.ready>div{background:#423924}
+.ultimate.ready:hover{translate:0 -6px}
+.ultimate aside{left:103%;border-color:#eac77d}
+main:not(.drag) .ultimate:hover{z-index:9}
+main:not(.drag) .ultimate:hover aside{display:block}
+#keyLog:not(:empty),.earned{position:absolute;z-index:20;right:26px;bottom:8px;background:#0a1622;color:#ffdb82;font:18px monospace;padding:8px 14px;pointer-events:none}
+.earned{right:auto;bottom:auto;font:700 22px "Malgun Gothic";border:1px solid;border-radius:8px}
+.slow #ui{filter:brightness(.69)}
+#reaction{display:flex;align-items:center;justify-content:center;width:120px;height:120px;border-radius:50%;border:0;padding:0;background:#10202df2;color:#fff5cc;box-shadow:0 0 28px #091420;z-index:10;font-size:55px}
+#reaction small{font-size:29px;color:#ffda79;margin-left:3px}
+#reaction svg{position:absolute;inset:0;rotate:-90deg;fill:none;stroke:#ffda79;stroke-width:6;stroke-dasharray:1}
+#field .body:not(.targeting):not(.aiming) .zone.broken{display:none}
+.puppet .droop{stroke:#98a3ab;stroke-dasharray:8 7}
+.crack{stroke:#fff5cc;stroke-width:3}
+.stars{fill:#ffe28a;stroke:none;font-size:22px;text-anchor:middle}
+.full strong{font-size:13px;border:2px double;padding:0 15px;rotate:-4deg;margin-left:auto;letter-spacing:4px}
+.chip{height:5px;background:#ffe1a2}
+#veil.inkwash{background:radial-gradient(ellipse,#f7ecd0 0%,#e3d4b1 22%,#233238f7 61%,#10181b 90%);color:#202932}
+.fusion{width:270px;height:330px;position:relative;--color:#f6c961}
+.fusion svg{position:absolute;inset:0;width:100%;height:100%}
+.inkwash h2{font:700 46px Batang,serif;border-block:2px solid;padding:18px 54px;letter-spacing:5px}
+#options label{line-height:1.35}
+#field article section{height:195px}
+#field article:nth-child(-n+2) section{margin-bottom:81px}
+#field .space{height:236px}
+#guide{white-space:nowrap}
