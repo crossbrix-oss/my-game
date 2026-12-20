@@ -6,7 +6,7 @@ onkeydown=e=>{
  if(C.keys)$('keyLog').textContent='code '+e.code+'   key '+JSON.stringify(e.key)
  if(e.key==='Escape')cancelDrag()
  if(answer){
- if(['Shift','Control','Alt','CapsLock','HangulMode'].includes(e.key))return
+ if(!C.arrows.some(r=>r.includes(e.code))&&(C.ignoreKeys.includes(e.key)||C.ignoreKeys.includes(e.code)))return
  e.preventDefault();if(!e.repeat)answer(direction(e));return
  }
  if(isSpace(e)&&(s.enemyTurn||tap)){

@@ -7,7 +7,7 @@ async function relic(id,a,b){
  case 36:case 37:{
  let top=id===36,pile=top?[]:s.bin
  if(top)while(pile.length<a){
- if(!s.deck.length)s.deck=shuffle(s.bin)
+ if(!s.deck.length)s.deck=deal(s.bin)
  if(!s.deck.length)break
  pile.push(s.deck.pop())
  }

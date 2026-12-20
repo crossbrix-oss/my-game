@@ -42,7 +42,11 @@ document.addEventListener('pointerdown',e=>{
 onpointermove=e=>{if(drag)aim(e)}
 onpointerup=e=>{
  if(!drag)return
- aim(e);let {ok,id,j,dest,part}=drag;cancelDrag();if(ok)C.finishers.includes(id)?specialMove(id,dest,part):play(j,dest,part)
+ aim(e);let {ok,id,j,dest,part,el}=drag;cancelDrag()
+ // 끄는 사이 손패가 바뀌었거나(다시 시작 등) 대상이 사라졌으면 쓰지 않는다
+ if(!ok||!el.isConnected)return
+ if(C.finishers.includes(id))specialMove(id,dest,part)
+ else if(s.hand[j]===id&&(!attacks(id)||s.foe[dest]))play(j,dest,part)
 }
 onpointercancel=onblur=()=>{cancelDrag();release?.()}
 oncontextmenu=e=>{e.preventDefault();cancelDrag()}

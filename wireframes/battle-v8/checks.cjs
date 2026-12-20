@@ -33,6 +33,7 @@ function types(){
 }
 async function test(){
  for(const k of refs)assert(k in C,k)
+ C.fixedOpening=true // 아래 기존 검사는 고정 첫 손패 기준
  for(const key of ['tips','free'])assert.equal(typeof C[key],'boolean')
  for(let [k,[label,min,max,step]] of Object.entries(C.controls))assert(typeof label==='string'&&Number.isFinite(C[k])&&min<=C[k]&&max>=C[k]&&step>0,k)
  assert.equal(new Set(A.map(x=>x[0])).size,A.length)
@@ -96,6 +97,11 @@ async function test(){
  buildPart(0,1,50);restoreParts();assert.equal(s.parts[0][1],30);assert.equal(s.ki,2)
  start();s.hand=[10];s.bin=[11];s.deck=[12];saint(39,false);assert.equal(dirt(),0);assert.equal(s.foe[1],42)
  s.ki=9;gain('parry');assert.equal(s.ki,10);s.foe=[0,0];finish();assert.equal(s.ki,0)
+ // 재현 (2026-12-21 "덱들이 너무 몰려서 나오는거 같아"): 고르게 섞으면 첫 손패에 두 영웅 카드가 함께 나온다
+ C.fixedOpening=false;C.evenShuffle=true;let lopsided=0
+ for(let n=0;n<500;n++){start();let who=s.hand.map(i=>A[i][4]);if(!who.includes(0)||!who.includes(1))lopsided++}
+ assert(lopsided<25,'한 영웅만 나온 첫 손패 '+lopsided+'/500')
+ let pile=[2,2,6,10,30],dealt=deal(pile);assert.equal(pile.length,0);assert.deepEqual([...dealt].sort(),[10,2,2,30,6].sort())
  console.log('PASS',A.length,'card schemas, state types, turn and status checks')
 }
 test()`,ctx).catch(e=>{console.error(e);process.exitCode=1})

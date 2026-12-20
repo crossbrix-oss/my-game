@@ -24,7 +24,9 @@ for(let k of ['cut','restore','portion','scalePart'])$('options').prepend(docume
 $('options').insertAdjacentHTML('afterbegin',`
 <button id="fillKi" onclick="s.ki=C.need;render();$('panel').open=false">신기 가득 채우기</button>
 <label><input type="checkbox" onchange="C.keys=this.checked;$('keyLog').textContent=''"> 누른 키 보기</label>
-<label><input type="checkbox" checked onchange="C.lastBoost=this.checked"> 완벽한 마지막 타 부위 +${Math.round((C.lastFactor-1)*100)}%</label>`)
+<label><input type="checkbox" checked onchange="C.lastBoost=this.checked"> 완벽한 마지막 타 부위 +${Math.round((C.lastFactor-1)*100)}%</label>
+<label><input type="checkbox" ${C.evenShuffle?'checked':''} onchange="C.evenShuffle=this.checked"> 고르게 섞기 (다음 섞기부터)</label>
+<label><input type="checkbox" ${C.fixedOpening?'checked':''} onchange="C.fixedOpening=this.checked;start()"> 첫 손패 고정 (시험용 · 다시 시작)</label>`)
 start()
 
 

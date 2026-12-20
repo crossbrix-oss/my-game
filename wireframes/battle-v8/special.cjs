@@ -8,7 +8,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  const errors=[]
  p.on('pageerror',e=>{console.log(e.message,e.stack);errors.push(e.message)})
  p.on('console',e=>{if(e.type()==='error'){errors.push(e.text());console.log(e.text())}})
- const ev=(f,arg)=>p.evaluate(f,arg),sleep=t=>p.waitForTimeout(t),shot=name=>p.screenshot({path:'screenshots/'+name+'.png'}),until=f=>p.waitForFunction(f,null,{timeout:6000})
+ const ev=(f,arg)=>p.evaluate(f,arg),sleep=t=>p.waitForTimeout(t),shot=name=>p.screenshot(process.env.REVIEW_ONLY?{}:{path:'screenshots/'+name+'.png'}),until=f=>p.waitForFunction(f,null,{timeout:6000})
  await p.goto(require('url').pathToFileURL(process.cwd()+'/index.html').href)
  await sleep(250);assert.deepEqual(errors,[])
  

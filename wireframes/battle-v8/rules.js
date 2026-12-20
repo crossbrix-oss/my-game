@@ -18,13 +18,18 @@ dirt=()=>[...s.hand,...s.deck,...s.bin].filter(bad).length,cost=id=>C.free?0:A[i
 pat=(e=0)=>actualPattern(e,C.practice>=0?C.practice:(s.turn-1+e)%C.ordinary), ready=()=>s.hp[0]&&s.guard, target=(e=0)=>s.taunt[e]&&s.hp[1]?1:s.targets[e],
 name=i=>C.names[i],bar=(n,m)=>`<div class="bar"><div style="width:${100*n/m}%"></div></div>`,
 shuffle=a=>{let b=[];while(a.length)b.push(...a.splice(Math.floor(Math.random()*a.length),1));return b}
+// 고르게 섞기: 영웅별(무사시·라스푸틴·공용·부정) 묶음을 각각 섞은 뒤 덱 전체에 고른 간격으로 흩어 놓는다. 넘겨받은 더미는 비운다(shuffle과 같음).
+const evenShuffle=a=>{let g={};for(let id of a)(g[C.curses.includes(id)?'curse':A[id][4]]??=[]).push(id);a.length=0
+ return Object.values(g).flatMap(list=>shuffle(list).map((id,j,all)=>[(j+Math.random())/all.length,id])).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
+const deal=a=>C.evenShuffle?evenShuffle(a):shuffle(a)
 function start(){
+ if(typeof cancelDrag==='function')cancelDrag() // 끌던 카드가 새 손패의 카드로 잘못 쓰이지 않게
  $("effects").replaceChildren()
  tap=null;$('keyLog').textContent='';$('veil').innerHTML='';$('panel').open=false
  let deck=A.flatMap((a,id)=>Array(a[1]).fill(id))
- for(let id of C.opening)deck.splice(deck.indexOf(id),1)
+ if(C.fixedOpening)for(let id of C.opening)deck.splice(deck.indexOf(id),1)
  motion.length=0;spot=null
- resetHints();s={...partState(),exile:[],nextEnergy:0,nextDraw:0,streak:0,breaks:[0,0],chain:0,until:-Infinity,unlock:-Infinity,mark:[false,false],bleed:[0,0],debuff:[0,0],peek:[],taunt:[],hp:[...C.hp],armor:[0,0],deck:shuffle(deck).concat([...C.opening].reverse()),hand:[],bin:[],foe:[C.enemy,C.second],weak:[0,0],turn:1,ki:0,eye:0,rage:0,log:'무사시는 항상 막기 가능 · 간파의 자세로 동료 보호 · 보라색 잡기는 방어도 필요'}
+ resetHints();s={...partState(),exile:[],nextEnergy:0,nextDraw:0,streak:0,breaks:[0,0],chain:0,until:-Infinity,unlock:-Infinity,mark:[false,false],bleed:[0,0],debuff:[0,0],peek:[],taunt:[],hp:[...C.hp],armor:[0,0],deck:deal(deck).concat(C.fixedOpening?[...C.opening].reverse():[]),hand:[],bin:[],foe:[C.enemy,C.second],weak:[0,0],turn:1,ki:0,eye:0,rage:0,log:'무사시는 항상 막기 가능 · 간파의 자세로 동료 보호 · 보라색 잡기는 방어도 필요'}
  draw()
 }
 function heal(i,n){if(s.hp[i])s.hp[i]=Math.min(C.hp[i],s.hp[i]+n)}
@@ -34,7 +39,7 @@ function add(id){
 }
 function take(n){
  while(n--){
- if(!s.deck.length)s.deck=shuffle(s.bin)
+ if(!s.deck.length)s.deck=deal(s.bin)
  if(!s.deck.length)break
  add(s.deck.pop())
  }
@@ -54,7 +59,7 @@ function finish(){
  if(s.foe.some(Boolean)&&living().length)return false
  modal('<h2>'+(s.foe.some(Boolean)?'새벽닭이 울었다… 굿 실패':'한이 풀렸다')+'</h2><button class="go" onclick="start()">다시 시작</button>');return true
 }
-function curse(){let id=pick(C.curses);s.deck=shuffle([...s.deck,id]);return ' · '+A[id][0]+' 추가'}
+function curse(){let id=pick(C.curses);s.deck=deal([...s.deck,id]);return ' · '+A[id][0]+' 추가'}
 function hurt(i,n){
  let block=Math.min(n,s.armor[i]),old=s.hp[i]
  s.armor[i]-=block;s.hp[i]=Math.max(s.immortal[i]?C.floor:0,old-n+block);return old-s.hp[i]
@@ -188,6 +193,7 @@ const weaken=(e,n)=>s.debuff[e]=Math.max(n,s.debuff[e])
 const power=e=>Math.round(Math.max(0,pattern(e)[0]-(s.debuff[e]?C.weak:0))*(broken(e,1)?C.reduced:1))
 async function end(){
  if(s.busy)return
+ if(typeof cancelDrag==='function')cancelDrag()
  s.busy=s.enemyTurn=true;render();$('panel').open=false
  let pain=count(11)*C.thirst
  let keep=id=>A[id][7].includes('보존')

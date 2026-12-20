@@ -8,7 +8,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  const errors=[]
  p.on('pageerror',e=>{console.log(e.message,e.stack);errors.push(e.message)})
  p.on('console',e=>{if(e.type()==='error'){errors.push(e.text());console.log(e.text())}})
- const ev=(f,arg)=>p.evaluate(f,arg),sleep=t=>p.waitForTimeout(t),shot=name=>p.screenshot({path:'screenshots/'+name+'.png'}),until=f=>p.waitForFunction(f,null,{timeout:6000})
+ const ev=(f,arg)=>p.evaluate(f,arg),sleep=t=>p.waitForTimeout(t),shot=name=>p.screenshot(process.env.REVIEW_ONLY?{}:{path:'screenshots/'+name+'.png'}),until=f=>p.waitForFunction(f,null,{timeout:6000})
  await p.goto(require('url').pathToFileURL(process.cwd()+'/index.html').href)
  await sleep(250);assert.deepEqual(errors,[])
  await shot('opening')
@@ -26,6 +26,26 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  await p.locator('.card').first().hover();await shot('keywords')
  await p.locator('.gauge').first().hover();await shot('gauge')
  await p.locator('.posture').first().hover();await shot('posture')
+ assert(await ev(()=>window.evenShuffle===undefined&&window.deal===undefined))
+ // 숨 고르기를 끌다가 Enter로 다시 시작하면 같은 칸에 베기가 온다.
+ const fixed=await ev(()=>C.fixedOpening)
+ await setup([3,29,13,14,4],{practice:4,fixedOpening:true})
+ await p.locator('header button').focus()
+ await p.locator('.card[data-j="1"]').hover()
+ await p.mouse.down();await p.mouse.move(900,350,{steps:5})
+ assert(await ev(()=>drag?.ok&&A[drag.id][0]==='숨 고르기'))
+ await p.keyboard.press('Enter')
+ const handState=()=>ev(()=>[s.energy,s.hand,s.turn])
+ const fresh=await handState()
+ assert.equal(fresh[1][1],2)
+ assert(await ev(()=>!drag))
+ await p.mouse.up()
+ assert.deepEqual(await handState(),fresh)
+ assert(await ev(()=>!s.busy&&!$('ui').inert&&!$('panel').inert))
+ await p.locator('.turn button').click()
+ await until(()=>s.turn===2&&!s.busy)
+ await ev(v=>{C.fixedOpening=v},fixed)
+ assert.deepEqual(errors,[]);console.log('restart during drag PASS')
  await setup([2,2],{practice:4})
  await dragCard(1);await idle()
  assert.deepEqual(await ev(()=>[capOf(0,1),s.parts[0][1],s.foe[0]]),[30,3,114])
@@ -64,6 +84,22 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  assert(await ev(()=>!s.wounds[0].some(Boolean)));await shot('healed')
  }
  console.log('wounds pass')
+ // 한/영 전환은 현재 화살표를 유지하고 조합 중 물리 방향 키는 정답으로 받는다.
+ await setup([14]);await dragCard(0);await until(()=>!!answer)
+ assert(await ev(()=>{
+ const current=answer,arrow=$('reaction')
+ const send=init=>dispatchEvent(new KeyboardEvent('keydown',{isComposing:true,...init}))
+ for(const init of [{code:'HangulMode',key:'Process'},{key:'HangulMode'},{code:'HangulMode',key:'Unidentified'}]){
+ send(init)
+ if(!current||answer!==current||$('reaction')!==arrow)return false
+ }
+ send({code:arrow.dataset.code,key:'Process'})
+ return !answer
+ }))
+ await until(()=>!!answer&&$('prompt').textContent.startsWith('2 /'))
+ assert.equal(await ev(()=>s.foe[0]),118)
+ await p.keyboard.press('KeyX');await idle()
+ assert.deepEqual(errors,[]);console.log('Hangul toggle during chain PASS')
  for(let mode of ['clear','wrong','late']){
  await setup([14]);await dragCard(0)
  for(let k=0;k<(mode==='clear'?6:2);k++){
