@@ -10,6 +10,18 @@
 3. 테스트 통과 ≠ 재미·그림 승인. 그 판단은 사용자만 한다.
 4. 사용자는 개발 경험이 없는 디자이너다. 쉬운 말로, 결과는 화면으로 보여 준다.
 
+## 지금 단계와 먼저 읽을 것
+- 지금은 wireframes/의 HTML 시안으로 전투 손맛을 시험하는 단계다. src/core·data/ 이전은 손맛이 확정된 뒤에 한다.
+- 새 세션은 이 파일 → handoff/의 최신 "세션-인계" 문서 → notes/decisions.md 최근 항목 순서로 읽는다.
+
+## 일하는 방식
+- 분석 먼저: 피드백을 받으면 바로 만들지 않고 design/에 분석과 의견을 써서 보여 준다. "만들어줘"·"그려 줘"라고 할 때만 만든다.
+- 누가 만드나: 전투 시안과 캐릭터 그림은 코덱스, 픽셀 정리와 배경은 나노바나나와 tools/의 도구.
+- 두 세션이 한 폴더를 같이 쓴다. 상대 세션 파일은 고치지도 커밋하지도 않는다.
+  - 전투 세션: wireframes/, design/의 전투 문서, tools/gemini_review.py
+  - 디자인 세션: assets/, design/art-reference/, 디자인 요청서, tools/nano_banana.py·pixel_background.py·bg_preview.py
+- 그림 프롬프트에 다른 회사·게임·작가 이름을 넣지 않는다.
+
 ## 구조
 - 게임 규칙은 src/core/에만 둔다. core는 Phaser·화면·저장을 불러오지 않는다.
 - 폴더와 이름은 게임 용어로 짓는다 (battle, deck, heroes, town …).
@@ -37,6 +49,9 @@
 
 ## 기록과 저장
 - 작업 한 번이 끝나면 커밋한다. 테스트가 실패하면 커밋하지 않는다. push는 시킬 때만.
+- GitHub: crossbrix-oss/my-game(공개 저장소)의 claude/project-thread-065hoq 브랜치에 올린다. my-game의 main에는 올리지 않는다.
+- 커밋·push 전에 비밀키 검사(`AIza`, `GEMINI_API_KEY=`)를 한다. API 키는 출력·기록·커밋하지 않는다.
+- 커밋 작성자는 `git -c user.name=crossbrix -c user.email=<사용자 이메일> commit`으로 넣고 전역 설정은 바꾸지 않는다.
 - 새로 정한 내용은 notes/에 날짜와 사용자의 말 그대로 적는다.
 - 다른 AI에 맡길 때는 handoff/에 요청서를 쓰고, 회신도 그곳에 둔다.
 - 큰 작업이 끝나면 다른 AI에게 교차 검수를 맡기고, 지적 사항을 고치는 것까지가 완료다.
